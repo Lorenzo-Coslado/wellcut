@@ -1,5 +1,9 @@
 # Wellcut in a local terminal
 
+[Watch the 36-second terminal walkthrough](../assets/wellcut-demo.mp4) · [English captions](../assets/wellcut-demo.en.vtt) · [Text transcript](demo-output.txt)
+
+The video excerpts a replay of the published 1.0.0 archive. It shows the inclusive-boundary bug, local install, Codex CLI prompt inspection, synthetic Stop events and the driver’s repair. Timings in the text transcript come from an earlier run of the same fixture.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/terminal-dark.svg">
   <img src="../assets/terminal-light.svg" alt="Output from wellcut init in a disposable Python repository">

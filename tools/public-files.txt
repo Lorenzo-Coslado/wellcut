@@ -30,6 +30,8 @@ assets/branding/verification-flow-mobile.svg
 assets/branding/verification-flow.svg
 assets/terminal-dark.svg
 assets/terminal-light.svg
+assets/wellcut-demo.en.vtt
+assets/wellcut-demo.mp4
 bin/wellcut.cjs
 docs/architecture.md
 docs/benchmark-runs.csv
@@ -37,7 +39,7 @@ docs/benchmarks.md
 docs/compatibility.md
 docs/demo-output.txt
 docs/demo.md
-docs/launch-drafts.md
+docs/faq.md
 docs/migration.md
 docs/release.md
 docs/roadmap.md

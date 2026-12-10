@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+The shipping fee at 5,000 cents.
+The test expects free shipping at exactly 5,000 cents. The implementation charges 300.
+
+00:00:05.000 --> 00:00:11.000
+Install the release in a scratch repo.
+The demo installs the npm archive into an isolated prefix. The command is wrapped across four lines.
+
+00:00:11.000 --> 00:00:16.000
+Equip the checkout.
+Wellcut adds project instructions, two skills and native hooks. Review the scripts before approving them in your Codex client.
+
+00:00:16.000 --> 00:00:21.000
+Check what Codex receives.
+The probe found the existing instruction and Wellcut guide in the CLI input. This step runs without a model call.
+
+00:00:21.000 --> 00:00:26.000
+Observe the failing check.
+The demo driver invokes the installed hook command. The first failure requests one correction.
+
+00:00:26.000 --> 00:00:30.000
+Repair the boundary.
+The demo driver changes the comparison to include 5,000. The same test now passes.
+
+00:00:30.000 --> 00:00:36.000
+Read both verification attempts.
+Both Stop attempts appear in the report. Replay the fixture from the Wellcut demo guide on GitHub.
