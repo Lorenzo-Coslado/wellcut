@@ -1,7 +1,7 @@
 {
   "name": "wellcut",
   "version": "1.0.0",
-  "description": "A lightweight, open-source harness for Codex. Built for disciplined development, reliable verification and minimal unnecessary complexity.",
+  "description": "Local project verification for AI coding agents. Run Git project checks from a terminal or CI, add native OpenAI Codex hooks, and keep Markdown handoffs.",
   "license": "MIT",
   "bin": {
     "wellcut": "bin/wellcut.cjs"
@@ -24,7 +24,11 @@
   ],
   "keywords": [
     "codex",
+    "openai-codex",
     "coding-agents",
+    "agent-skills",
+    "git",
+    "test-driven-development",
     "verification",
     "developer-tools",
     "cli"
@@ -35,5 +39,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Lorenzo-Coslado/wellcut.git"
+  },
+  "homepage": "https://github.com/Lorenzo-Coslado/wellcut#readme",
+  "bugs": {
+    "url": "https://github.com/Lorenzo-Coslado/wellcut/issues"
   }
 }

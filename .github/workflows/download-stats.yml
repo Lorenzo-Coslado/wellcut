@@ -1,0 +1,75 @@
+name: Update npm download badge
+on:
+  schedule:
+    - cron: '27 7 * * *'
+  workflow_dispatch:
+
+permissions: {}
+concurrency: wellcut-download-stats
+
+jobs:
+  badge:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Fetch monthly counts from npm
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 20 \
+            'https://api.npmjs.org/downloads/point/last-month/wellcut,npm' \
+            -o "$RUNNER_TEMP/npm-counts.json"
+      - name: Open the badge branch
+        run: |
+          git ls-remote --heads origin refs/heads/download-stats > "$RUNNER_TEMP/stats-ref"
+          if [ -s "$RUNNER_TEMP/stats-ref" ]; then
+            git fetch --depth=1 origin refs/heads/download-stats
+            git switch -c download-stats FETCH_HEAD
+          else
+            git switch --orphan download-stats
+          fi
+      - name: Write the Shields endpoint
+        run: |
+          python3 - "$RUNNER_TEMP/npm-counts.json" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          counts = json.loads(Path(sys.argv[1]).read_text())
+
+          def downloads(row, package):
+              value = row['downloads']
+              if row['package'] != package or type(value) is not int or value < 0:
+                  raise ValueError(f'Invalid npm download count for {package}')
+              return value
+
+          # A valid control row distinguishes a new package from a broken batch response.
+          downloads(counts['npm'], 'npm')
+          path = Path('npm-monthly.json')
+          if counts['wellcut'] is None:
+              if path.exists():
+                  print('npm has no period for Wellcut. Keeping the published badge.')
+                  sys.exit(0)
+              message = 'pending'
+          else:
+              message = f"{downloads(counts['wellcut'], 'wellcut'):,}"
+
+          badge = {'schemaVersion': 1, 'label': 'npm downloads / month', 'message': message,
+                   'style': 'flat-square', 'labelColor': '0B0B0F', 'color': '86EFAC',
+                   'namedLogo': 'npm', 'logoColor': 'white'}
+          path.write_text(json.dumps(badge, indent=2) + '\n')
+          PY
+      - name: Publish changed badge data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- npm-monthly.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Update npm monthly downloads'
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/download-stats

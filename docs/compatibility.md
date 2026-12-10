@@ -16,6 +16,16 @@ The client trials below used the final internal build of the engine shipped in W
 | Cloud, remote, WSL | Not tested | Each execution environment needs independent qualification. |
 | Native Windows | Unsupported | The package supports POSIX hook execution and ships a Unix verifier. |
 
+## Terminal and CI verification
+
+In a disposable Git project on macOS, the published npm archive initialized the checkout with Codex, Claude Code, OMX, VS Code and Zed absent from the command path. `wellcut doctor` completed and `./verify` returned success, failure and success as a test was broken and repaired. Project memory remained searchable after the repair, and the checkpoint survived removal. Manual invocations return a shell exit code for a developer, agent or CI runner. The hook report records attempts observed through the hooks; use your runner’s logs for manual checks.
+
+## Claude Code and other agents
+
+The public `wellcut init` command configures Codex. Developers using another agent can ask it to run the checkout’s `./verify` command and read or update a Markdown checkpoint if it has access to those files.
+
+There is also an experimental Claude Code path in the separate legacy installer. On a fresh disposable checkout, the installer’s `core` profile generated `CLAUDE.md`, two Claude skills, the review agent and two hook declarations in `.claude/settings.json`. Calling the declared commands directly with synthetic events produced a blocked Stop followed by a passing check. A live Claude Code session and its native approval flow still need qualification. This installer keeps its own state and manages removal through the same entry point. [Legacy installer source](../runtime/install.py)
+
 ## What the qualification measured
 
 The synthetic project started with one Python unittest and a random receipt in its existing `AGENTS.md`. At a purchase total of 5,000 cents, the implementation charged 300 cents and the expected value was zero. In the CLI, tool output showed the local skill file being read. The correction passed the test and returned fees of 300, 0 and 0 cents for 4,999, 5,000 and 5,001 cents. The second session had no chat history. A marker inserted into its checkpoint between sessions appeared in the answer, together with the original project receipt. The verifier passed independently. After `wellcut disable` from the final tarball, native CLI prompt inspection still showed the original receipt and omitted the managed guide. The checkpoint survived and the fixture had no hook declaration file.

@@ -1,72 +1,98 @@
-# <img src="assets/branding/social-preview.png" width="100%" alt="Wellcut — Better agents. Less complexity. A terminal shows wellcut init configuring a project.">
+<img src="assets/branding/social-preview.png" width="100%" alt="Wellcut — Better agents. Less complexity.">
 
-[![npm version](https://img.shields.io/npm/v/wellcut?label=npm&color=86efac&labelColor=3f3f46)](https://www.npmjs.com/package/wellcut)
-[![Verify Wellcut](https://github.com/Lorenzo-Coslado/wellcut/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Lorenzo-Coslado/wellcut/actions/workflows/ci.yml)
-[![MIT license](https://img.shields.io/badge/license-MIT-3f3f46)](LICENSE)
+# Wellcut — local verification for AI coding agents
 
-**Wellcut gives Codex a repeatable way to finish work in a Git repository.** It connects your project’s checks to the end of a coding turn, gives the agent two skills for testing and debugging, and provides a place to write down where to resume. The instructions, verifier and handoff notes are ordinary files you can read in your checkout.
+[![Install Wellcut from npm](https://img.shields.io/npm/v/wellcut?label=version&color=86efac&labelColor=0b0b0f&style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/wellcut)
+[![Monthly Wellcut package downloads from npm](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FLorenzo-Coslado%2Fwellcut%2Fdownload-stats%2Fnpm-monthly.json)](#download-statistics)
+[![GitHub release asset downloads](https://img.shields.io/github/downloads/Lorenzo-Coslado/wellcut/total?label=release%20downloads&color=86efac&labelColor=0b0b0f&style=flat-square&logo=github&logoColor=white)](https://github.com/Lorenzo-Coslado/wellcut/releases)
+[![Verify Wellcut on macOS and Ubuntu](https://github.com/Lorenzo-Coslado/wellcut/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Lorenzo-Coslado/wellcut/actions/workflows/ci.yml)
 
-[Quickstart](#quickstart) · [How it works](#how-it-works) · [Recorded demo](docs/demo.md) · [Client compatibility](docs/compatibility.md) · [Contributing](CONTRIBUTING.md)
+**Give a coding agent the same test command you would run before merging.** Wellcut equips a Git repository with a `./verify` command, project instructions, two testing and debugging skills, and Markdown handoff notes. Developers and CI can run the verifier directly. OpenAI Codex can also run it automatically at the end of a coding turn through two project hooks you review and approve.
 
-## Quickstart
+[Install](#install-wellcut) · [Verification workflow](#how-verification-works) · [Worked example](#a-failing-test-from-start-to-finish) · [Supported tools](#which-tools-work-with-wellcut) · [User guide](docs/user-guide.md)
 
-You need Git, Node.js 18+, npm and Python 3.11+ available as `python3`. To work with an agent, use a local Codex client signed in to your account.
+## How verification works
+
+<picture>
+  <source media="(max-width: 760px)" srcset="assets/branding/verification-flow-mobile.svg">
+  <img src="assets/branding/verification-flow.svg" alt="A change in Codex reaches the approved Stop hook. When verification is needed, it runs ./verify. A passing check lets the turn finish. A first failure can send the agent back for one correction.">
+</picture>
+
+In a Codex client that dispatches approved hooks, the `UserPromptSubmit` hook records the state of the Git worktree at the start of a turn. At the end, `Stop` compares that state with the working tree. A read-only turn can skip verification. After a change, Wellcut runs the project’s own verifier. If the first check fails, the hook can request one correction. A second failure stays visible in `wellcut report`. [Hook behavior, retry conditions and file ownership](docs/architecture.md)
+
+## Install Wellcut
+
+You need Git, Node.js 18+, npm and Python 3.11+ on your path. In the Git project you want to equip, run the following commands.
 
 ```sh
 npm install -g wellcut
-```
-
-From the root of the Git project you want to equip, run the following commands.
-
-```sh
 wellcut init
 wellcut doctor
-git status --short
 ```
 
-Read `./verify`, `.codex/hooks.json` and the scripts they call. Run `./verify` to see which checks the agent will use. If your project has a CI command Wellcut could not infer, put it in an executable `.harness/checks`. [Configure project checks](docs/user-guide.md#choose-the-project-checks)
+1. **Check the setup.** Run `git status --short`. Read `./verify`, `.codex/hooks.json` and the scripts they call, then run `./verify` yourself.
+2. **Choose the project checks.** Wellcut preserves an existing executable verifier. Its supplied verifier can run JavaScript or TypeScript package scripts and discover Python `unittest` tests. For pytest, another language or a custom CI pipeline, put your command in an executable `.harness/checks`. [Configure project checks](docs/user-guide.md#choose-the-project-checks)
+3. **Enable automatic checks in Codex.** Open a fresh local session in the same folder. In Codex CLI, run `codex` and review the two project hooks in `/hooks`.
 
-Open a fresh local Codex session in the same folder. In Codex CLI, run `codex` and open `/hooks` to review the two project hooks. To try the setup without installing the CLI globally, run `npx wellcut init` in your checkout. [Offline installation](docs/user-guide.md#install-from-a-release-archive) · [Migration from Terso](docs/migration.md)
+For one checkout, you can also run `npx wellcut init` without installing the CLI globally. [Offline installation](docs/user-guide.md#install-from-a-release-archive) · [Migration from Terso](docs/migration.md)
 
-## How it works
+## A failing test, from start to finish
 
-| In your checkout | What happens |
+In the sample project, orders of **5,000 cents or more** qualify for free shipping. The implementation uses `>`, so an order of exactly 5,000 cents is charged 300 cents. A boundary test catches it.
+
+The recorded demo sends a synthetic Stop event, observes the failing check, then changes `>` to `>=` and verifies the fix. Here is the relevant output from the installed CLI.
+
+```text
+$ wellcut report
+Turn started  2026-12-10T23:50:03+01:00
+Last phase    stop allowed
+Verification  failed (exit 1) (0.221 s)
+Verification  passed (0.067 s)
+```
+
+To hand off the fix, ask the agent to record the boundary, test result and next step under `.harness/memory/notes/taches/`. A fresh chat in the same checkout can read that note. [Replay the demo](docs/demo.md) · [Read the full transcript](docs/demo-output.txt)
+
+## What changes in your repository?
+
+```text
+AGENTS.md           Project guidance alongside your existing instructions
+.agents/skills/     Test-driven development and systematic debugging
+.codex/hooks.json   Declarations for the two Codex hooks
+verify              The command a person, agent or CI runner can execute
+.harness/memory/    Searchable Markdown notes and handoffs
+```
+
+Use `wellcut status --json` for the full file inventory. Private backups live outside the worktree. You can pause the configuration with `wellcut disable` and restore it with `wellcut enable`. [Installer ownership and recovery](docs/user-guide.md#local-state-conflicts-and-older-installs)
+
+## Which tools work with Wellcut?
+
+| Tool or workflow | What you can use |
 | --- | --- |
-| **Instructions** | `wellcut init` adds a marked section to your effective project guide. Your existing instructions stay in place. |
-| **Skills** | Codex can load test-driven development or systematic debugging from `.agents/skills/` when the task calls for it. |
-| **Verification** | With both hooks approved in a compatible client, Wellcut records the starting state of a turn. At Stop it checks for changes, runs the project verifier when needed and can ask the agent to correct a failed check. |
-| **Handoff** | Ask the agent to leave the goal, last check and next step in `.harness/memory/notes/taches/`. A fresh chat in the same checkout can read that Markdown note. |
+| **Terminal, CI or an editor with a shell** | Run `./verify` in the equipped checkout with the project’s dependencies installed. Read and write the Markdown notes with your usual tools. These operations work without a Codex account. |
+| **OpenAI Codex CLI** | The default `wellcut init` installs project instructions, skills and native verification hooks. Live sessions exercised debugging and handoff. A separate scripted CLI run exercised hook dispatch and retry. |
+| **VS Code and Zed with Codex** | The Codex extension in VS Code and the Codex agent in Zed both fixed a test and wrote a checkpoint. Automatic hook dispatch in these editors still needs qualification. |
+| **Codex Desktop** | A local chat can be tried with the documented procedure. End-to-end behavior remains unverified. |
+| **Claude Code (experimental)** | The separate legacy installer can generate Claude instructions, skills and hooks. Their commands passed a simulated failure and retry. A live Claude Code session is still unverified. [Legacy integration details](docs/compatibility.md#claude-code-and-other-agents) |
 
-For example, open a checkout with a failing test and try this request.
+The installation and lifecycle have been tested on macOS and Debian Linux. CI runs on macOS and Ubuntu. Other coding agents with shell access can invoke the same verifier manually. Native Windows is unsupported. [Detailed compatibility matrix](docs/compatibility.md) · [Release verification](docs/validation.md) · [Benchmark method and results](docs/benchmarks.md)
 
-> Use systematic debugging to reproduce the failure. Make the smallest fix, run ./verify and write down the result and next step for the next session.
+<details>
+<summary><strong>CLI command reference</strong></summary>
 
-In the recorded demo, a shipping test fails at exactly 5,000 cents. The first verification reports the failure. After the demo driver corrects the comparison, the same verifier passes and `wellcut report` shows both attempts. You can replay the example offline. [Terminal recording and transcript](docs/demo.md) · [Hook lifecycle and file ownership](docs/architecture.md)
-
-## Working with an equipped project
-
-| Command | When to use it |
+| Command | Purpose |
 | --- | --- |
 | `wellcut status --hooks` | Inspect the managed files and hook approval state visible to your local Codex CLI. |
-| `wellcut doctor` | Diagnose missing tools, configuration conflicts or an unresolved check command. |
-| `wellcut report` | Read verification attempts observed by the hooks for this checkout. |
-| `wellcut disable` / `wellcut enable` | Pause or resume the project configuration. |
+| `wellcut doctor` | Diagnose missing tools or an unresolved check command. |
+| `wellcut report` | Show verification attempts observed by the hooks for this checkout. |
+| `wellcut projects` | List locally enrolled worktrees. |
 | `wellcut update` / `wellcut rollback` | Apply the installed CLI version or restore the previous saved project configuration. |
 | `wellcut uninstall` | Remove the project installation. Your own checkpoint notes survive removal. |
 
-Use `wellcut projects` to list enrolled worktrees and `wellcut status --json` for scriptable output. [User guide](docs/user-guide.md)
+</details>
 
-## Compatibility and evidence
+## Download statistics
 
-The package lifecycle has been tested on macOS and Debian Linux. GitHub Actions also runs the unit suite, rebuilds the archives twice and installs the package offline on macOS and Ubuntu. Native Windows is unsupported. [Release validation](docs/validation.md)
-
-| Codex client | What has been observed |
-| --- | --- |
-| CLI | An authenticated session fixed a failing test and a fresh session recovered its checkpoint. A separate scripted trial exercised native hook dispatch and retry. |
-| VS Code and Zed | Both editors fixed the test and wrote a checkpoint. Automatic hook dispatch remains unverified in these clients. |
-| Desktop | The local chat flow still needs an end-to-end trial. The compatibility guide includes a reproducible procedure. |
-
-[Per-client versions and trials](docs/compatibility.md) · [Historical benchmark, method and results](docs/benchmarks.md)
+The **npm downloads** badge shows package downloads over the registry’s rolling monthly window. It refreshes daily and displays `pending` until npm publishes its first count. The **release downloads** badge counts all assets downloaded from GitHub Releases, including source archives and checksum files. Both measure downloads and include repeat requests. [npm package statistics](https://www.npmjs.com/package/wellcut) · [Monthly badge data](https://github.com/Lorenzo-Coslado/wellcut/blob/download-stats/npm-monthly.json) · [GitHub release assets](https://github.com/Lorenzo-Coslado/wellcut/releases)
 
 ## Built with
 

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="266" viewBox="0 0 960 266" role="img" aria-labelledby="title desc">
+  <title id="title">How Wellcut verifies a change</title>
+  <desc id="desc">Codex edits the worktree. At the end of the turn, an approved Stop hook runs ./verify. A passing check allows the turn to finish. A failed check is recorded and the first failure can request one correction.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" viewBox="0 0 8 10" refX="7" refY="5" markerWidth="8" markerHeight="10" orient="auto">
+      <path d="m1 1 5 4-5 4" fill="none" stroke="#E5E7EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="pass-arrow" markerUnits="userSpaceOnUse" viewBox="0 0 8 10" refX="7" refY="5" markerWidth="8" markerHeight="10" orient="auto">
+      <path d="m1 1 5 4-5 4" fill="none" stroke="#86EFAC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x=".5" y=".5" width="959" height="265" rx="14" fill="#0B0B0F" stroke="#3F3F46"/>
+
+  <!-- Solid paths carry the original edit through verification. -->
+  <g fill="none" stroke="#E5E7EB" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M206 105h39"/>
+    <path d="M428 105h39"/>
+    <path d="M647 105h29q8 0 8 8v22q0 8 8 8h27"/>
+  </g>
+  <path d="M647 105h29q8 0 8-8V75q0-8 8-8h27" fill="none" stroke="#86EFAC" stroke-width="1.5" marker-end="url(#pass-arrow)"/>
+
+  <!-- A return path is conditional on the first failure. -->
+  <path d="M741 160v47q0 10-10 10H129q-10 0-10-10v-39" fill="none" stroke="#E5E7EB" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+
+  <g font-family="Inter, Geist, -apple-system, BlinkMacSystemFont, Arial, sans-serif">
+    <g fill="#151519" stroke="#3F3F46">
+      <rect x="34.5" y="46.5" width="171" height="117" rx="9"/>
+      <rect x="248.5" y="46.5" width="179" height="117" rx="9"/>
+    </g>
+    <rect x="470.5" y="46.5" width="176" height="117" rx="9" fill="#86EFAC" fill-opacity=".06" stroke="#86EFAC" stroke-opacity=".65"/>
+
+    <g fill="none" stroke="#E5E7EB" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M54 68h11l5 5v15H54z M65 68v6h5 M57 79h6 M57 83h3"/>
+      <path d="M275 68v10a8 8 0 0 0 16 0v-3 M287 79l4-4 4 4"/>
+    </g>
+    <g fill="none" stroke="#86EFAC" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="491" y="68" width="23" height="18" rx="3"/>
+      <path d="m496 73 4 4-4 4 M503 81h5"/>
+    </g>
+
+    <g fill="#F9FAFB" font-size="21" font-weight="600">
+      <text x="53" y="118">Codex edit</text>
+      <text x="268" y="118">Stop hook</text>
+      <text x="490" y="118" fill="#86EFAC" font-family="JetBrains Mono, Geist Mono, Menlo, Consolas, monospace" font-size="21">./verify</text>
+    </g>
+    <g fill="#E5E7EB" fill-opacity=".86" font-size="15">
+      <text x="53" y="143">Worktree changes</text>
+      <text x="268" y="143">Approved in client</text>
+      <text x="490" y="143">Project checks</text>
+    </g>
+
+    <g fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="741" cy="67" r="13" stroke="#86EFAC"/>
+      <path d="m735.5 67 4 4 7-8" stroke="#86EFAC"/>
+      <circle cx="741" cy="143" r="13" stroke="#E5E7EB"/>
+      <path d="m737 139 8 8m0-8-8 8" stroke="#E5E7EB"/>
+    </g>
+    <text x="766" y="66" fill="#86EFAC" font-size="20" font-weight="600">Pass</text>
+    <text x="766" y="90" fill="#E5E7EB" font-size="15">Turn can finish</text>
+    <text x="766" y="142" fill="#F9FAFB" font-size="20" font-weight="600">Fail</text>
+    <text x="766" y="166" fill="#E5E7EB" font-size="15">Failure recorded</text>
+    <rect x="268" y="202" width="322" height="30" fill="#0B0B0F"/>
+    <text x="429" y="222" text-anchor="middle" fill="#E5E7EB" font-size="15">First failure can request one correction</text>
+  </g>
+</svg>

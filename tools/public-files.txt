@@ -3,6 +3,7 @@
 .github/ISSUE_TEMPLATE/problem.md
 .github/PULL_REQUEST_TEMPLATE.md
 .github/workflows/ci.yml
+.github/workflows/download-stats.yml
 .github/workflows/release.yml
 .gitignore
 CHANGELOG.md
@@ -25,6 +26,8 @@ assets/branding/mark.svg
 assets/branding/references/brand-board.jpg
 assets/branding/references/terminal-direction.jpg
 assets/branding/social-preview.png
+assets/branding/verification-flow-mobile.svg
+assets/branding/verification-flow.svg
 assets/terminal-dark.svg
 assets/terminal-light.svg
 bin/wellcut.cjs
