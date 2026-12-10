@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Ask a usage question
+    url: https://github.com/Lorenzo-Coslado/wellcut/discussions/categories/q-a
+    about: Get help choosing a verifier, reviewing hooks or resuming a session.
   - name: Report a security vulnerability privately
     url: https://github.com/Lorenzo-Coslado/wellcut/security/advisories/new
     about: Send suspected vulnerabilities directly to the maintainers.

@@ -1,6 +1,7 @@
 ---
 name: Report a bug
 about: Show how to reproduce a problem in Wellcut or a local Codex client.
+labels: bug
 ---
 
 <!-- For a suspected security vulnerability, use the repository's private reporting instructions in SECURITY.md. -->
@@ -11,7 +12,7 @@ about: Show how to reproduce a problem in Wellcut or a local Codex client.
 
 ## How can we reproduce it?
 
-<!-- Give the smallest sequence of commands that demonstrates the problem in a disposable Git repository. Include only relevant, redacted output. -->
+<!-- Give the smallest sequence of commands that demonstrates the problem in a disposable Git repository. If available, link a minimal public fixture with synthetic data. Include only relevant, redacted output. -->
 
 ## Environment
 

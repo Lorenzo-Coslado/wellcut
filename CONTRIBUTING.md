@@ -2,6 +2,8 @@
 
 A report that reproduces a failure in a small Git checkout is a good contribution. Include your Wellcut version, what you expected, what happened, and the shortest command that shows the difference. For suspected vulnerabilities, use the private reporting instructions. [Security policy](SECURITY.md)
 
+Use [Q&A](https://github.com/Lorenzo-Coslado/wellcut/discussions/categories/q-a) for setup questions and [Ideas](https://github.com/Lorenzo-Coslado/wellcut/discussions/categories/ideas) for workflows you would like to explore. An actionable bug or scoped feature request belongs in the [issue tracker](https://github.com/Lorenzo-Coslado/wellcut/issues/new/choose).
+
 ## Make a change
 
 Fork the repository, clone your fork and create a branch for one change. The CLI starts in `bin/wellcut.cjs`. Command handling lives in `product/`. The installer, project templates, hook guard and pinned third-party materials live in `runtime/`.

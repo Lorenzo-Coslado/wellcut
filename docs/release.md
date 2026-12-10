@@ -68,3 +68,9 @@ npm pack wellcut@1.0.0 --pack-destination "$dest" --ignore-scripts
 cmp "$dest/wellcut-1.0.0.tgz" ../wellcut-artifacts/wellcut-1.0.0.tgz
 python3 -B tools/test_package.py "$dest/wellcut-1.0.0.tgz"
 ```
+
+## Writing the next release notes
+
+Open with the change a developer will notice and a link to the tag comparison. Group new features and fixes by user-visible behavior. Identify tested client and OS versions, remaining compatibility gaps and any breaking changes. Describe the upgrade from the previous release, including a project-level update or fresh hook review when required.
+
+Give the exact npm version, prerequisites and install command. Name the installable tarball and source archive, link the checksum file and show how to verify the download. Link the matching tagged documentation. Record the observed npm publication and provenance state after publication.

@@ -1,7 +1,7 @@
 {
   "name": "wellcut",
   "version": "1.0.0",
-  "description": "Local project verification for AI coding agents. Run Git project checks from a terminal or CI, add native OpenAI Codex hooks, and keep Markdown handoffs.",
+  "description": "Open-source coding agent harness for OpenAI Codex. Equip a Git project with engineering guidelines, testing and debugging skills, verification hooks and Markdown handoffs.",
   "license": "MIT",
   "bin": {
     "wellcut": "bin/wellcut.cjs"
@@ -25,9 +25,11 @@
   "keywords": [
     "codex",
     "openai-codex",
+    "codex-cli",
+    "agent-harness",
     "coding-agents",
     "agent-skills",
-    "git",
+    "agents-md",
     "test-driven-development",
     "verification",
     "developer-tools",

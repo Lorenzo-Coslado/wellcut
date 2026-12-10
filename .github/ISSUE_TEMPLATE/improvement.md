@@ -1,6 +1,7 @@
 ---
 name: Suggest an improvement
 about: Describe a workflow that Wellcut could make easier to complete or verify.
+labels: enhancement
 ---
 
 ## What are you trying to do?
