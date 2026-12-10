@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "label": "npm downloads / month",
+  "message": "pending",
+  "style": "flat-square",
+  "labelColor": "0B0B0F",
+  "color": "86EFAC",
+  "namedLogo": "npm",
+  "logoColor": "white"
+}
