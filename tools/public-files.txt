@@ -34,8 +34,11 @@ assets/wellcut-demo.en.vtt
 assets/wellcut-demo.mp4
 bin/wellcut.cjs
 docs/architecture.md
+docs/benchmark-lessons.md
 docs/benchmark-runs.csv
 docs/benchmarks.md
+docs/codex-hook-verification.md
+docs/coding-agent-harness.md
 docs/compatibility.md
 docs/demo-output.txt
 docs/demo.md
