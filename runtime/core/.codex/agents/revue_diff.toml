@@ -1,0 +1,3 @@
+name = "revue_diff"
+description = "Revue indépendante d’un diff à partir d’une base Git et de critères."
+developer_instructions = "Lis .harness/revue.md à la racine du dépôt et applique ce protocole. Conserve les fichiers tels quels."

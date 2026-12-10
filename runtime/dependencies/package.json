@@ -1,0 +1,7 @@
+{
+  "name": "harness-local-dependencies",
+  "private": true,
+  "dependencies": {
+    "oh-my-codex": "0.22.59"
+  }
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="814" height="410" viewBox="0 0 814 410" role="img" aria-labelledby="title">
+<title id="title">Wellcut initializing a disposable Python project</title>
+<rect x=".5" y=".5" width="813" height="409" rx="14" fill="#0B0B0F" stroke="#3F3F46"/>
+<path d="M1 43.5H813" stroke="#3F3F46"/>
+<g font-family="JetBrains Mono, Geist Mono, ui-monospace, Menlo, Consolas, monospace" fill="#F9FAFB">
+<text x="28" y="28" font-size="13">parcel</text>
+<text x="28" y="79" xml:space="preserve" font-size="16"><tspan fill="#F9FAFB">$ wellcut init</tspan></text>
+<text x="28" y="102" xml:space="preserve" font-size="16"><tspan fill="#F9FAFB">wellcut v1.0.0</tspan></text>
+<text x="28" y="125" xml:space="preserve" font-size="16"><tspan fill="#F9FAFB">Better agents. Less complexity.</tspan></text>
+<text x="28" y="148" xml:space="preserve" font-size="16"></text>
+<text x="28" y="171" xml:space="preserve" font-size="16"><tspan fill="#F9FAFB">Project       parcel</tspan></text>
+<text x="28" y="194" xml:space="preserve" font-size="16"><tspan fill="#F9FAFB">Detected      Python</tspan></text>
+<text x="28" y="217" xml:space="preserve" font-size="16"></text>
+<text x="28" y="240" xml:space="preserve" font-size="16"><tspan fill="#86efac">✓</tspan><tspan fill="#F9FAFB"> Karpathy guidelines configured</tspan></text>
+<text x="28" y="263" xml:space="preserve" font-size="16"><tspan fill="#86efac">✓</tspan><tspan fill="#F9FAFB"> Superpowers skills installed</tspan></text>
+<text x="28" y="286" xml:space="preserve" font-size="16"><tspan fill="#86efac">✓</tspan><tspan fill="#F9FAFB"> Codex hook declarations configured</tspan></text>
+<text x="28" y="309" xml:space="preserve" font-size="16"><tspan fill="#86efac">✓</tspan><tspan fill="#F9FAFB"> Project verification configured</tspan></text>
+<text x="28" y="332" xml:space="preserve" font-size="16"><tspan fill="#86efac">✓</tspan><tspan fill="#F9FAFB"> Project memory initialized</tspan></text>
+<text x="28" y="355" xml:space="preserve" font-size="16"></text>
+<text x="28" y="378" xml:space="preserve" font-size="16"><tspan fill="#F9FAFB">Review ./verify and .codex/hooks.json. Open Codex to review hook approvals.</tspan></text>
+</g>
+</svg>

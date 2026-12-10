@@ -1,0 +1,39 @@
+{
+  "name": "wellcut",
+  "version": "1.0.0",
+  "description": "A lightweight, open-source harness for Codex. Built for disciplined development, reliable verification and minimal unnecessary complexity.",
+  "license": "MIT",
+  "bin": {
+    "wellcut": "bin/wellcut.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "files": [
+    "bin/",
+    "product/",
+    "runtime/",
+    "SECURITY.md",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/migration.md",
+    "docs/user-guide.md"
+  ],
+  "keywords": [
+    "codex",
+    "coding-agents",
+    "verification",
+    "developer-tools",
+    "cli"
+  ],
+  "scripts": {
+    "test": "python3 -B -m unittest discover -s tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lorenzo-Coslado/wellcut.git"
+  }
+}

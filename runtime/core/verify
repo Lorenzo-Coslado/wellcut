@@ -1,0 +1,64 @@
+#!/bin/sh
+set -eu
+cd -- "$(dirname -- "$0")"
+git -c core.fsmonitor=false diff --no-ext-diff --check
+git -c core.fsmonitor=false diff --cached --no-ext-diff --check
+if [ -e .harness/checks ] || [ -L .harness/checks ]; then
+    if [ -L .harness/checks ] || [ ! -f .harness/checks ] || [ ! -x .harness/checks ]; then
+        echo 'Expected an executable, regular .harness/checks file.' >&2
+        exit 2
+    fi
+    exec ./.harness/checks
+fi
+exec python3 -IB -c '
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tomllib
+import unittest
+
+root = Path.cwd()
+checked = False
+if Path("package.json").is_file():
+    package = json.loads(Path("package.json").read_text())
+    locks = {"pnpm-lock.yaml": "pnpm", "yarn.lock": "yarn",
+             "package-lock.json": "npm", "npm-shrinkwrap.json": "npm",
+             "bun.lock": "bun", "bun.lockb": "bun"}
+    managers = {manager for lock, manager in locks.items() if Path(lock).is_file()}
+    declared = package.get("packageManager", "").split("@")[0]
+    if declared:
+        managers.add(declared)
+    if len(managers) != 1 or not managers <= set(locks.values()):
+        sys.exit("Ambiguous JavaScript package manager. Configure the CI command in .harness/checks.")
+    manager = managers.pop()
+    scripts = package.get("scripts", {})
+    targets = [name for name in ("typecheck", "lint", "test") if name in scripts]
+    if not targets:
+        sys.exit("No typecheck, lint or test script. Set the CI command in .harness/checks.")
+    for name in targets:
+        print(f"+ {manager} run {name}", flush=True)
+        result = subprocess.run([manager, "run", name], env={**os.environ, "CI": "1"})
+        if result.returncode:
+            sys.exit(result.returncode if result.returncode > 0 else 1)
+    checked = True
+python_project = any(Path(name).exists() for name in
+                     ("pyproject.toml", "requirements.txt", "setup.py", "pytest.ini", "setup.cfg"))
+python_tests = any(root.glob("test*.py")) or any(root.glob("*_test.py")) or any(Path("tests").rglob("*.py"))
+if not checked or python_project or python_tests:
+    config = Path("pyproject.toml")
+    uses_pytest = config.is_file() and "pytest" in str(tomllib.loads(config.read_text())).lower()
+    requirements = Path("requirements.txt")
+    if requirements.is_file():
+        with requirements.open("rb") as source:
+            uses_pytest = uses_pytest or b"pytest" in source.read(65536).lower()
+    if uses_pytest or any(Path(name).is_file() for name in ("pytest.ini", ".pytest.ini", "pytest.toml", ".pytest.toml")):
+        sys.exit("Detected pytest configuration. Set the CI command in .harness/checks.")
+    sys.path.insert(0, str(root))
+    suite = unittest.defaultTestLoader.discover(".")
+    if not suite.countTestCases():
+        sys.exit("No Python tests discovered. Set the CI command in .harness/checks.")
+    print(f"+ unittest ({suite.countTestCases()} tests)", flush=True)
+    sys.exit(not unittest.TextTestRunner().run(suite).wasSuccessful())
+'

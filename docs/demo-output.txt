@@ -1,0 +1,71 @@
+npm archive SHA-256  aeab8a447e6347b4aac4e44e22525ea568684d05b94abd0838183a21f6e056dd
+
+$ npm install -g --offline --prefix "$demo_tools" --cache "$demo_cache" --no-audit --no-fund --ignore-scripts ./wellcut-1.0.0.tgz
+added 1 package in 356ms
+
+$ wellcut init
+wellcut v1.0.0
+Better agents. Less complexity.
+
+Project       parcel
+Detected      Python
+
+[ok] Karpathy guidelines configured
+[ok] Superpowers skills installed
+[ok] Codex hook declarations configured
+[ok] Project verification configured
+[ok] Project memory initialized
+
+Review ./verify and .codex/hooks.json. Open Codex to review hook approvals.
+
+$ wellcut status
+wellcut v1.0.0
+Project       parcel
+Location      ~/parcel
+Scope         project
+State         enabled
+Detected      Python
+Checks        python3 -m unittest discover (when tests are discoverable)
+Declarations  Both guarded Codex hooks match the direct scripts.
+Hook trust    Unknown. Use wellcut status --hooks for the local CLI profile.
+Last check    No observation
+Installed     1.0.0
+Managed files 21
+Present       Instructions, Review agent, Superpowers, Memory, Verification, Hooks
+
+$ codex --version
+codex-cli 0.167.0
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "$demo_tmp" (codex_home: AbsolutePathBuf("$demo_tmp/codex"))
+
+Codex prompt-input inspection
+Found the fixture instruction and Wellcut guide in model-visible input.
+
+Direct Stop hook test (synthetic event)
+./verify failed (exit 1). Run ./verify for the full output. Preserve pre-existing changes.
+
+The demo driver changed the boundary to >= 5000.
+
+$ ./verify
++ unittest (1 tests)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ wellcut report
+Turn started  2026-12-10T23:50:03+01:00
+Last phase    stop allowed
+Verification  failed (exit 1) (0.221 s)
+Verification  passed (0.067 s)
+
+$ wellcut disable
+wellcut v1.0.0
+Project       parcel
+Location      ~/parcel
+Scope         project
+State         disabled
+Installed     1.0.0
+Managed files 0
+[ok] Updated 21 files.
+Start a new Codex session to load this configuration.
