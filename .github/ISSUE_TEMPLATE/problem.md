@@ -1,16 +1,23 @@
 ---
-name: Report a problem
-about: Describe a reproducible installation, verification or client issue.
+name: Report a bug
+about: Show how to reproduce a problem in Wellcut or a local Codex client.
 ---
 
-**Context** (Wellcut version, operating system, client, project type)
+<!-- For a suspected security vulnerability, use the repository's private reporting instructions in SECURITY.md. -->
 
-**Expected behaviour**
+## What happened?
 
-**Observed behaviour**
+<!-- Which command did you run, what did you expect it to do, and what did it actually do? Include the exit code if relevant. -->
 
-**Evidence** (minimal synthetic reproduction or redacted command output)
+## How can we reproduce it?
 
-**Probable cause, smallest fix and regression check**, if known
+<!-- Give the smallest sequence of commands that demonstrates the problem in a disposable Git repository. Include only relevant, redacted output. -->
 
-For sensitive findings, use the private channel described in SECURITY.md.
+## Environment
+
+- Wellcut version (`wellcut --version`)
+- Operating system and architecture
+- Install method
+- Codex client and version, if relevant
+
+<!-- For a hook issue, say which checkout and client ran the turn, whether that client asked for approval, and which events you actually saw. Keep private paths, code, prompts and credentials out of the report. -->

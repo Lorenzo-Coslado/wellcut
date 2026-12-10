@@ -4,7 +4,7 @@ Wellcut 1.0.0 starts public versioning. The earlier 3.x builds were internal qua
 
 ## Build and inspect
 
-Run these commands in the independent Wellcut repository. The source archive includes tests, CI, user documentation and the artwork. The npm package contains the launcher, Python modules, runtime templates, required notices and README. It has no install hooks or runtime npm dependencies. Git, npm, Node.js 18+ and Python 3.11+ are required. The optional OMX integration has its own dependency requirements.
+To reproduce a published version, check out its exact tag (for example, `git checkout v1.0.0`) in a clean clone before running these commands. The source archive includes tests, CI, user documentation and the artwork. The npm package contains the launcher, Python modules, runtime templates, required notices and README. It has no install hooks or runtime npm dependencies. Git, npm, Node.js 18+ and Python 3.11+ are required. The optional OMX integration has its own dependency requirements.
 
 ```sh
 python3 -B tools/check_source.py --history

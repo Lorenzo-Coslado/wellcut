@@ -1,10 +1,21 @@
 # Using Wellcut
 
-## Install once on a Mac
+## Install the CLI
 
 Use Node.js 18 or newer with npm, Python 3.11 or newer available as `python3`, and Git. For agent sessions, install and sign in to your preferred Codex client. If you already use Homebrew, `brew install node python git` installs the command-line prerequisites.
 
-From the directory containing the **1.0.0 release artifacts**, verify the files, then install the local npm archive. Keep the archive for reinstalls.
+Install the published package from npm.
+
+```sh
+npm install --global wellcut
+wellcut --version
+```
+
+For a single project, you can run `npx wellcut init` from its Git worktree. [Published package](https://www.npmjs.com/package/wellcut)
+
+## Install from a release archive
+
+Download both archives and `SHA256SUMS` from the same GitHub release. In the directory containing all three files, verify the checksums, then install the local npm archive. [Wellcut 1.0.0 release assets](https://github.com/Lorenzo-Coslado/wellcut/releases/tag/v1.0.0)
 
 ```sh
 shasum -a 256 -c SHA256SUMS
@@ -92,7 +103,7 @@ The central installation carries one version of the skill and agent templates. W
 | Restore the previous saved configuration for this scope | `wellcut rollback` or `wellcut rollback --global` |
 | Remove the current project's installation and private backups | `wellcut uninstall` |
 
-For a new release, install its verified npm archive once using the same install command with the new filename, then select which projects to update. Bulk updates report results per checkout. A project rollback restores its previous files and hook definitions. The CLI keeps its installed version. To downgrade that too, reinstall the older verified archive. Check native hook trust again after a rollback. A client may still remember a previously approved definition. Revoke obsolete approvals in the client when withdrawing consent.
+To upgrade the CLI from npm, run `npm install --global wellcut@latest`. For an offline install, use the new release archive. Then select which projects to update with `wellcut update`. Bulk updates report results per checkout. A project rollback restores its previous files and hook definitions. The CLI keeps its installed version. To downgrade that too, reinstall the older verified archive. Check native hook trust again after a rollback. A client may still remember a previously approved definition. Revoke obsolete approvals in the client when withdrawing consent.
 
 To uninstall completely, run `wellcut uninstall` in each registered project, then `wellcut uninstall --global` if you opted into global guidance. Finish with `npm uninstall --global wellcut`. Your own project notes and checkpoints survive removal. Open a fresh Codex session after disabling, re-enabling or removing Wellcut.
 

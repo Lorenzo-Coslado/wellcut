@@ -1,16 +1,34 @@
-# Contributing
+# Contributing to Wellcut
 
-Start with a small synthetic Git worktree. Record the expected behaviour, what happened, the affected version and the shortest verification command. Include a candidate cause or regression check when known. A recurring failure with evidence can justify a new rule or workflow.
+A report that reproduces a failure in a small Git checkout is a good contribution. Include your Wellcut version, what you expected, what happened, and the shortest command that shows the difference. For suspected vulnerabilities, use the private reporting instructions. [Security policy](SECURITY.md)
 
-The native entry point is `bin/wellcut.cjs`. The orchestration code is in `product/`. `runtime/` contains the Python installer primitives, templates, hook guard and pinned third-party materials. Keep changes to behaviour and installer ownership independently reviewable.
+## Make a change
 
-Run the suite from the source directory with Git, Node.js, npm and Python 3.11+ available.
+Fork the repository, clone your fork and create a branch for one change. The CLI starts in `bin/wellcut.cjs`. Command handling lives in `product/`. The installer, project templates, hook guard and pinned third-party materials live in `runtime/`.
+
+Use a disposable project when testing changes to initialization, hooks or rollback. Keep its configuration and user-created files small enough to inspect before and after the operation. For a bug fix, include a regression check when the existing suite would miss the failure.
+
+## Run the checks
+
+From the source checkout, use Git, Node.js 18 or later, npm and Python 3.11 or later. Run the deterministic tests from the project root.
 
 ```sh
 python3 -B -m unittest discover -s tests
-python3 -B tools/release.py ../wellcut-artifacts
-python3 -B tools/test_package.py ../wellcut-artifacts/wellcut-1.0.0.tgz
-python3 -B tools/demo.py ../wellcut-artifacts/wellcut-1.0.0.tgz
 ```
 
-Add new public files deliberately to `tools/public-files.txt`. A pull request should describe the user-visible change, how it was verified and any client or platform still untested. Authenticated client tests use a contributor's own test session. CI needs no AI credentials.
+For changes to the installer, CLI or shipped files, build and exercise the actual npm package in a temporary directory.
+
+```sh
+artifacts=$(mktemp -d)
+python3 -B tools/release.py "$artifacts"
+python3 -B tools/test_package.py "$artifacts"/*.tgz
+python3 -B tools/demo.py "$artifacts"/*.tgz
+```
+
+These checks run offline without a Codex account. For a change that depends on a particular editor or Codex session, record the client version, what you observed and any steps still unverified. [Client test recipe](docs/compatibility.md)
+
+## Open a pull request
+
+Explain the behavior change and how you checked it. If the change adds or removes a public source file, update the sorted inventory in `tools/public-files.txt`. For vendored components, preserve their notices and update the recorded revision and digests when applicable. [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+Use synthetic examples in patches and reports. Keep credentials, personal paths, raw conversations and private project code out of the diff. Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/Lorenzo-Coslado/wellcut/security/advisories/new
+    about: Send suspected vulnerabilities directly to the maintainers.
+  - name: Installation and client compatibility
+    url: https://github.com/Lorenzo-Coslado/wellcut/blob/main/docs/compatibility.md
+    about: Check which Codex clients and hook behaviors have been tested.

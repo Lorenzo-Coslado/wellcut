@@ -1,8 +1,12 @@
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/improvement.md
 .github/ISSUE_TEMPLATE/problem.md
+.github/PULL_REQUEST_TEMPLATE.md
 .github/workflows/ci.yml
 .github/workflows/release.yml
 .gitignore
 CHANGELOG.md
+CODE_OF_CONDUCT.md
 CONTRIBUTING.md
 LICENSE
 README.md
@@ -24,6 +28,7 @@ assets/branding/social-preview.png
 assets/terminal-dark.svg
 assets/terminal-light.svg
 bin/wellcut.cjs
+docs/architecture.md
 docs/benchmark-runs.csv
 docs/benchmarks.md
 docs/compatibility.md
