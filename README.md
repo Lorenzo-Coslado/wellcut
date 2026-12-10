@@ -12,11 +12,13 @@ An open-source, native-first harness for Codex. Wellcut gives your agent a proje
 You need Git, Node.js 18+, npm and Python 3.11+ on your PATH. For agent sessions, use your existing Codex client and account.
 
 ```sh
-npm install -g https://github.com/Lorenzo-Coslado/wellcut/releases/download/v1.0.0/wellcut-1.0.0.tgz
+npm install -g wellcut
 cd /path/to/your/git-project
 wellcut init
 codex
 ```
+
+For a one-time setup, run `npx wellcut init` in your Git worktree. [npm package](https://www.npmjs.com/package/wellcut) · [Release archives and checksums](https://github.com/Lorenzo-Coslado/wellcut/releases/tag/v1.0.0)
 
 Read the installed diff and run `./verify`. In Codex CLI, open `/hooks` to review the two project hooks. If Wellcut cannot infer your CI command, put it in an executable `.harness/checks` and run `wellcut update`. Coming from Terso? Start with the [migration guide](docs/migration.md).
 
